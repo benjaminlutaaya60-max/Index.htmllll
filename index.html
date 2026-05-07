@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Masaka Online Bookstore | Real Book Covers | Local & International Payments</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f6f9fc;
+      color: #121826;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #eef2f6; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb { background: #b9c2d0; border-radius: 10px; }
+    .app-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 1.8rem 2rem;
+    }
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .logo h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #162b38, #2c5368);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .logo h1 i { background: none; color: #2c6e8f; margin-right: 6px; }
+    .logo p { font-size: 0.8rem; color: #4a627a; font-weight: 500; }
+    .cart-icon {
+      background: #ffffffdd;
+      backdrop-filter: blur(4px);
+      padding: 0.7rem 1.6rem;
+      border-radius: 60px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.03);
+      cursor: pointer;
+      transition: 0.25s;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(44,110,143,0.2);
+    }
+    .cart-icon:hover { transform: translateY(-2px); box-shadow: 0 12px 22px rgba(0,0,0,0.08); }
+    .cart-count {
+      background: #d14b2a;
+      color: white;
+      border-radius: 40px;
+      padding: 0.15rem 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .store-layout {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+    }
+    .products-section { flex: 2; min-width: 260px; }
+    .section-title {
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin-bottom: 1.8rem;
+      border-left: 6px solid #d14b2a;
+      padding-left: 1.2rem;
+      background: linear-gradient(135deg, #1f3e48, #121826);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 2rem;
+    }
+    .book-card {
+      background: #ffffff;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.2,0,0,1);
+      box-shadow: 0 10px 20px -5px rgba(0,0,0,0.02);
+      border: 1px solid rgba(0,0,0,0.04);
+      padding: 1rem 1rem 1.4rem;
+      text-align: center;
+    }
+    .book-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 36px -12px rgba(0,0,0,0.15);
+    }
+    .book-cover {
+      width: 100%;
+      aspect-ratio: 2 / 2.5;
+      object-fit: cover;
+      border-radius: 1rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      background: #eef2fa;
+    }
+    .book-title { font-weight: 800; font-size: 1.1rem; margin: 0.5rem 0 0.2rem; color: #1b2c3a; }
+    .book-author { font-size: 0.8rem; color: #59748f; margin-bottom: 0.6rem; }
+    .book-price {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #1e4a6e;
+      margin: 0.5rem 0;
+    }
+    .local-price {
+      font-size: 0.85rem;
+      color: #2c6e8f;
+      background: #eef4fa;
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      margin-bottom: 0.5rem;
+    }
+    .add-to-cart {
+      background: #1e4a6e;
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 0.65rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .add-to-cart:hover { background: #0f3857; transform: scale(1.02); }
+    .cart-sidebar {
+      flex: 1.2;
+      min-width: 300px;
+      background: rgba(255,255,255,0.96);
+      border-radius: 2rem;
+      padding: 1.8rem;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+      border: 1px solid #eef2f8;
+      align-self: start;
+      position: sticky;
+      top: 2rem;
+    }
+    .cart-header {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 2px solid #ecf3f9;
+      padding-bottom: 0.7rem;
+    }
+    .cart-items-list { max-height: 380px; overflow-y: auto; margin-bottom: 1.2rem; }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid #eff3f8;
+    }
+    .cart-item-price-local {
+      font-size: 0.7rem;
+      color: #2c6e8f;
+    }
+    .qty-btn {
+      background: #f0f4fa;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .remove-item { background: none; border: none; color: #c26b52; cursor: pointer; }
+    .cart-total {
+      font-weight: 800;
+      font-size: 1.2rem;
+      margin: 1.2rem 0 1.5rem;
+      text-align: right;
+      border-top: 2px dashed #e2edf2;
+      padding-top: 1.2rem;
+    }
+    .cart-total small {
+      font-weight: normal;
+      font-size: 0.85rem;
+      color: #2c6e8f;
+    }
+    .checkout-btn {
+      background: linear-gradient(100deg, #1f5e7e, #15485f);
+      color: white;
+      width: 100%;
+      padding: 1rem;
+      border: none;
+      border-radius: 50px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+    .checkout-btn:hover { transform: translateY(-2px); background: linear-gradient(100deg, #15485f, #0e3a4e); }
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      visibility: hidden;
+      opacity: 0;
+      transition: 0.25s;
+    }
+    .modal-overlay.active { visibility: visible; opacity: 1; }
+    .modal-container {
+      background: white;
+      width: 90%;
+      max-width: 780px;
+      max-height: 90vh;
+      border-radius: 2.2rem;
+      overflow-y: auto;
+      padding: 2rem;
+      box-shadow: 0 30px 50px rgba(0,0,0,0.25);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.8rem;
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+    .close-modal {
+      background: #f0f2f5;
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 60px;
+      cursor: pointer;
+    }
+    .order-summary {
+      background: #f8fbff;
+      padding: 1.3rem;
+      border-radius: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .payment-method-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .payment-radio {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f9fbfd;
+      padding: 0.6rem 1.2rem;
+      border-radius: 80px;
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+    }
+    .payment-fields { background: white; padding: 1.2rem; border-radius: 1.4rem; border: 1px solid #eef2fc; }
+    .payment-fields input, .payment-fields select {
+      width: 100%;
+      padding: 0.8rem;
+      margin: 0.6rem 0;
+      border-radius: 1.2rem;
+      border: 1px solid #cfdfeb;
+    }
+    .pay-now-btn {
+      background: #227722;
+      color: white;
+      width: 100%;
+      padding: 0.9rem;
+      font-weight: 800;
+      border: none;
+      border-radius: 60px;
+      margin-top: 1.2rem;
+      cursor: pointer;
+    }
+    .toast-message {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1f2e3af0;
+      color: white;
+      padding: 12px 28px;
+      border-radius: 60px;
+      font-weight: 600;
+      z-index: 1200;
+    }
+    .fallback-cover {
+      background: linear-gradient(145deg, #dceaf5, #f0f5fa);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: #2c6e8f;
+    }
+    @media (max-width: 800px) {
+      .app-container { padding: 1.2rem; }
+      .store-layout { flex-direction: column; }
+      .cart-sidebar { position: static; }
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <div class="header">
+    <div class="logo">
+      <h1><i class="fas fa-book-open"></i> Masaka Online Bookstore</h1>
+      <p>📚 Real Book Covers | Local & International | 4 payment methods | 💵 USD • 🇺🇬 UGX</p>
+    </div>
+    <div class="cart-icon" id="cartIconBtn">
+      <i class="fas fa-shopping-cart"></i> Cart <span id="cartItemCount" class="cart-count">0</span>
+    </div>
+  </div>
+  <div class="store-layout">
+    <div class="products-section">
+      <div class="section-title">✨ Bestsellers in Masaka</div>
+      <div class="books-grid" id="booksGrid"></div>
+    </div>
+    <div class="cart-sidebar">
+      <div class="cart-header"><span><i class="fas fa-bag-shopping"></i> Your Cart</span><span id="cartItemsCountBadge"></span></div>
+      <div id="cartItemsContainer" class="cart-items-list"><div class="empty-cart-msg">Your cart is empty 📭</div></div>
+      <div id="cartTotalDisplay" class="cart-total">Total: $0.00</div>
+      <button class="checkout-btn" id="proceedCheckoutBtn"><i class="fas fa-lock"></i> Secure Checkout</button>
+    </div>
+  </div>
+</div>
+<div id="checkoutModal" class="modal-overlay">
+  <div class="modal-container">
+    <div class="modal-header"><span><i class="fas fa-credit-card"></i> Complete payment</span><button class="close-modal" id="closeModalBtn">&times;</button></div>
+    <div id="modalCartSummary" class="order-summary"></div>
+    <div class="payment-options">
+      <h4>Choose payment method</h4>
+      <div class="payment-method-group" id="paymentMethodsGroup">
+        <label class="payment-radio"><input type="radio" name="paymentMethod" value="mobile_money" checked> 📱 Mobile Money</label>
+        <label class="payment-radio"><input type="radio" name="paymentMethod" value="paypal"> 💳 PayPal</label>
+        <label class="payment-radio"><input type="radio" name="paymentMethod" value="visa"> 💳 Visa Card</label>
+        <label class="payment-radio"><input type="radio" name="paymentMethod" value="crypto"> ₿ Crypto Pay</label>
+      </div>
+      <div id="paymentDynamicFields"></div>
+      <button id="confirmPaymentBtn" class="pay-now-btn"><i class="fas fa-check-circle"></i> Pay & Complete Order</button>
+    </div>
+  </div>
+</div>
+<script>
+  // Exchange rate: 1 USD = 3700 UGX
+  const EXCHANGE_RATE = 3700;
+
+  function formatUGX(usdAmount) {
+    let ugx = usdAmount * EXCHANGE_RATE;
+    return 'UGX ' + ugx.toLocaleString('en-UG', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+  }
+
+  // Real book data with verified, working high-resolution cover URLs from Open Library
+  const books = [
+    { id:1, title:"The Midnight Library", author:"Matt Haig", price:16.99, isbn:"9780525559474", coverUrl: "https://covers.openlibrary.org/b/isbn/9780525559474-L.jpg" },
+    { id:2, title:"Atomic Habits", author:"James Clear", price:19.99, isbn:"9780735211292", coverUrl: "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg" },
+    { id:3, title:"Dune", author:"Frank Herbert", price:14.99, isbn:"9780441013593", coverUrl: "https://covers.openlibrary.org/b/isbn/9780441013593-L.jpg" },
+    { id:4, title:"The Psychology of Money", author:"Morgan Housel", price:13.49, isbn:"9780857197689", coverUrl: "https://covers.openlibrary.org/b/isbn/9780857197689-L.jpg" },
+    { id:5, title:"Becoming", author:"Michelle Obama", price:18.99, isbn:"9781524763138", coverUrl: "https://covers.openlibrary.org/b/isbn/9781524763138-L.jpg" },
+    { id:6, title:"Project Hail Mary", author:"Andy Weir", price:17.49, isbn:"9780593135204", coverUrl: "https://covers.openlibrary.org/b/isbn/9780593135204-L.jpg" }
+  ];
+
+  let cart = [];
+  function saveCart(){ localStorage.setItem("masaka_cart", JSON.stringify(cart)); }
+  function loadCart(){ const s=localStorage.getItem("masaka_cart"); cart=s?JSON.parse(s):[]; renderCartUI(); updateCounter(); }
+  function updateCounter(){ let t=cart.reduce((s,i)=>s+i.quantity,0); document.getElementById("cartItemCount").innerText=t; document.getElementById("cartItemsCountBadge").innerHTML=t?`${t} items`:"Empty"; }
+  function recalcTotal(){ 
+    let totalUSD = cart.reduce((s,i)=>s+(i.price*i.quantity),0); 
+    document.getElementById("cartTotalDisplay").innerHTML = `Total: $${totalUSD.toFixed(2)} <br><small>${formatUGX(totalUSD)}</small>`;
+    return totalUSD;
+  }
+  function renderCartUI(){ 
+    let c=document.getElementById("cartItemsContainer"); 
+    if(!cart.length){ 
+      c.innerHTML=`<div class="empty-cart-msg"><i class="fas fa-shopping-cart"></i> Your cart is empty 📭</div>`; 
+      recalcTotal(); updateCounter(); 
+      return; 
+    }
+    let html=""; 
+    cart.forEach(i=>{ 
+      html+=`<div class="cart-item">
+        <div class="cart-item-info">
+          <div class="cart-item-title">${escapeHtml(i.title)}</div>
+          <div class="cart-item-price">$${i.price.toFixed(2)} <span class="cart-item-price-local">(${formatUGX(i.price)})</span></div>
+        </div>
+        <div class="cart-item-actions">
+          <button class="qty-btn decQty" data-id="${i.id}">-</button>
+          <span class="item-qty">${i.quantity}</span>
+          <button class="qty-btn incQty" data-id="${i.id}">+</button>
+          <button class="remove-item" data-id="${i.id}"><i class="fas fa-trash-alt"></i></button>
+        </div>
+      </div>`; 
+    });
+    c.innerHTML=html; 
+    recalcTotal(); 
+    updateCounter();
+    document.querySelectorAll(".decQty").forEach(b=>b.addEventListener("click",()=>changeQuantity(parseInt(b.dataset.id),-1)));
+    document.querySelectorAll(".incQty").forEach(b=>b.addEventListener("click",()=>changeQuantity(parseInt(b.dataset.id),1)));
+    document.querySelectorAll(".remove-item").forEach(b=>b.addEventListener("click",()=>removeItem(parseInt(b.dataset.id))));
+  }
+  function changeQuantity(id,delta){ 
+    let idx=cart.findIndex(i=>i.id===id); 
+    if(idx!==-1){ 
+      let newQ=cart[idx].quantity+delta; 
+      if(newQ<=0) cart.splice(idx,1); 
+      else cart[idx].quantity=newQ; 
+      saveCart(); 
+      renderCartUI(); 
+    } 
+  }
+  function removeItem(id){ cart=cart.filter(i=>i.id!==id); saveCart(); renderCartUI(); }
+  function addToCart(book){ 
+    let ex=cart.find(i=>i.id===book.id); 
+    if(ex) ex.quantity+=1; 
+    else cart.push({id:book.id,title:book.title,price:book.price,quantity:1}); 
+    saveCart(); 
+    renderCartUI(); 
+    showToast(`📖 ${book.title} added (${formatUGX(book.price)})`,1500); 
+  }
+  function renderBooks(){ 
+    let g=document.getElementById("booksGrid"); 
+    g.innerHTML=""; 
+    books.forEach(b=>{ 
+      let card=document.createElement("div"); 
+      card.className="book-card"; 
+      // Create image with fallback: if error, replace with a styled div showing book icon
+      const img = document.createElement('img');
+      img.className = "book-cover";
+      img.src = b.coverUrl;
+      img.alt = `${b.title} cover`;
+      img.loading = "lazy";
+      img.onerror = function() {
+        this.style.display = "none";
+        let fallbackDiv = document.createElement('div');
+        fallbackDiv.className = "book-cover fallback-cover";
+        fallbackDiv.style.display = "flex";
+        fallbackDiv.style.alignItems = "center";
+        fallbackDiv.style.justifyContent = "center";
+        fallbackDiv.style.backgroundColor = "#eef4fa";
+        fallbackDiv.innerHTML = '<i class="fas fa-book" style="font-size: 4rem; color:#2c6e8f"></i>';
+        this.parentNode.insertBefore(fallbackDiv, this.nextSibling);
+      };
+      card.appendChild(img);
+      
+      const titleDiv = document.createElement('div');
+      titleDiv.className = "book-title";
+      titleDiv.innerText = b.title;
+      card.appendChild(titleDiv);
+      
+      const authorDiv = document.createElement('div');
+      authorDiv.className = "book-author";
+      authorDiv.innerText = `by ${b.author}`;
+      card.appendChild(authorDiv);
+      
+      const priceDiv = document.createElement('div');
+      priceDiv.className = "book-price";
+      priceDiv.innerHTML = `$${b.price.toFixed(2)} <span class="local-price">${formatUGX(b.price)}</span>`;
+      card.appendChild(priceDiv);
+      
+      const button = document.createElement('button');
+      button.className = "add-to-cart";
+      button.setAttribute('data-id', b.id);
+      button.innerHTML = '<i class="fas fa-cart-plus"></i> Add to Cart';
+      button.addEventListener('click', () => addToCart(b));
+      card.appendChild(button);
+      
+      g.appendChild(card);
+    }); 
+  }
+  const modal=document.getElementById("checkoutModal"), closeBtn=document.getElementById("closeModalBtn"), proceedBtn=document.getElementById("proceedCheckoutBtn"), dynDiv=document.getElementById("paymentDynamicFields");
+  function showModal(){ 
+    if(cart.length===0){ showToast("Cart is empty",1500); return; } 
+    let totalUSD = cart.reduce((s,i)=>s+(i.price*i.quantity),0); 
+    let html=`<strong>Order summary</strong><div>`; 
+    cart.forEach(i=>{ 
+      let itemTotalUSD = i.price * i.quantity;
+      html+=`<div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+        <span>${escapeHtml(i.title)} x${i.quantity}</span>
+        <span>$${itemTotalUSD.toFixed(2)} (${formatUGX(itemTotalUSD)})</span>
+      </div>`; 
+    }); 
+    html+=`<hr><div style="font-weight:800; margin-top:8px;">Total: $${totalUSD.toFixed(2)} <span style="font-size:0.9rem;">(${formatUGX(totalUSD)})</span></div></div>`; 
+    document.getElementById("modalCartSummary").innerHTML=html; 
+    document.querySelectorAll("input[name='paymentMethod']").forEach(r=>{ if(r.value==="mobile_money") r.checked=true; }); 
+    renderFields("mobile_money"); 
+    modal.classList.add("active"); 
+  }
+  function renderFields(m){ 
+    let f=`<div class="payment-fields">`; 
+    if(m==="mobile_money"){ 
+      f+=`<label>Mobile money number (MTN/Airtel)</label><input type="tel" id="mobileNumber" placeholder="+256 7XX XXX XXX" required><label>Network</label><select id="mobileNetwork"><option>MTN Mobile Money</option><option>Airtel Money</option></select>`; 
+    } else if(m==="paypal"){ 
+      f+=`<label>PayPal Email</label><input type="email" id="paypalEmail" placeholder="your@email.com" required>`; 
+    } else if(m==="visa"){ 
+      f+=`<label>Card Number</label><input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" required><div style="display:flex;gap:1rem"><input placeholder="MM/YY" id="expiry"><input placeholder="CVV" id="cvv" maxlength="4"></div>`; 
+    } else if(m==="crypto"){ 
+      f+=`<label>Crypto Wallet Address (BTC/ETH/USDT)</label><input type="text" id="cryptoAddr" placeholder="0x... or bc1..." required><select id="cryptoCoin"><option>Bitcoin (BTC)</option><option>Ethereum (ETH)</option><option>USDT (ERC20)</option></select>`; 
+    } 
+    f+=`</div>`; 
+    dynDiv.innerHTML=f; 
+  }
+  function validate(m){ 
+    if(m==="mobile_money"){ 
+      let p=document.getElementById("mobileNumber")?.value.trim(); 
+      if(!p||p.length<6) return "Valid mobile number required"; 
+      return null; 
+    } 
+    if(m==="paypal"){ 
+      let e=document.getElementById("paypalEmail")?.value.trim(); 
+      if(!e||!e.includes("@")) return "Valid PayPal email required"; 
+      return null; 
+    } 
+    if(m==="visa"){ 
+      let c=document.getElementById("cardNumber")?.value.replace(/\s/g,''); 
+      let e=document.getElementById("expiry")?.value; 
+      let cv=document.getElementById("cvv")?.value; 
+      if(!c||c.length<13) return "Invalid card number"; 
+      if(!e||!e.match(/^(0[1-9]|1[0-2])\/\d{2}$/)) return "Expiry format MM/YY"; 
+      if(!cv||cv.length<3) return "CVV required"; 
+      return null; 
+    } 
+    if(m==="crypto"){ 
+      let a=document.getElementById("cryptoAddr")?.value.trim(); 
+      if(!a||a.length<6) return "Valid wallet address required"; 
+      return null; 
+    } 
+    return "Invalid method"; 
+  }
+  async function paySim(method){ 
+    let totalUSD = cart.reduce((s,i)=>s+(i.price*i.quantity),0); 
+    return new Promise(r=>setTimeout(()=>r({success:true, method:method, amountUSD:totalUSD}),600)); 
+  }
+  async function onPay(){ 
+    let radios=document.querySelectorAll("input[name='paymentMethod']"); 
+    let sel="mobile_money"; 
+    for(let r of radios) if(r.checked) sel=r.value; 
+    let err=validate(sel); 
+    if(err){ showToast(err,2500); return; } 
+    let totalUSD = cart.reduce((s,i)=>s+(i.price*i.quantity),0); 
+    let res=await paySim(sel); 
+    if(res.success){ 
+      showToast(`✅ Paid $${totalUSD.toFixed(2)} (${formatUGX(totalUSD)}) via ${sel}. Thank you!`,3800); 
+      cart=[]; 
+      saveCart(); 
+      renderCartUI(); 
+      modal.classList.remove("active"); 
+    } else showToast("Payment failed",2000); 
+  }
+  function showToast(msg,dur){ 
+    let old=document.querySelector(".toast-message"); 
+    if(old) old.remove(); 
+    let t=document.createElement("div"); 
+    t.className="toast-message"; 
+    t.innerHTML=`<i class="fas fa-bell"></i> ${msg}`; 
+    document.body.appendChild(t); 
+    setTimeout(()=>t.remove(),dur); 
+  }
+  function escapeHtml(str){ 
+    return str.replace(/[&<>]/g,function(m){ if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); 
+  }
+  function init(){ 
+    renderBooks(); 
+    loadCart(); 
+    proceedBtn.addEventListener("click",showModal); 
+    closeBtn.addEventListener("click",()=>modal.classList.remove("active")); 
+    modal.addEventListener("click",(e)=>{if(e.target===modal) modal.classList.remove("active");}); 
+    document.getElementById("paymentMethodsGroup").addEventListener("change",(e)=>{if(e.target&&e.target.type==="radio") renderFields(e.target.value);}); 
+    document.getElementById("confirmPaymentBtn").addEventListener("click",onPay); 
+    renderFields("mobile_money"); 
+  }
+  init();
+</script>
+</body>
+</html>
